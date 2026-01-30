@@ -1,5 +1,3 @@
-# Home
-
 **yt-study** turns video content into readable, searchable knowledge.
 
 In the age of video learning, "ctrl+f" doesn't work. Finding a specific configuration line mentioned 4 hours into a 10-hour tutorial is frustrating. Watching a video at 2x speed is still slow compared to reading.

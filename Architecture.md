@@ -1,5 +1,3 @@
-# Architecture & Design
-
 `yt-study` is engineered for reliability, concurrency, and modularity.
 
 ## High-Level Data Flow
