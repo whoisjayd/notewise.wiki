@@ -27,6 +27,7 @@ uv tool install yt-study
 For contributors or those who want the latest bleeding-edge features:
 
 1.  **Clone the repository**:
+
     ```bash
     git clone https://github.com/whoisjayd/yt-study.git
     cd yt-study
@@ -45,11 +46,14 @@ For contributors or those who want the latest bleeding-edge features:
 ## Troubleshooting
 
 ### "Command not found"
+
 Ensure your Python user bin directory is in your `PATH`.
--   **Windows**: `%APPDATA%\Python\Python3x\Scripts`
--   **Linux/macOS**: `~/.local/bin`
+
+- **Windows**: `%APPDATA%\Python\Python3x\Scripts`
+- **Linux/macOS**: `~/.local/bin`
 
 ### Virtual Environments
+
 It is highly recommended to install `yt-study` in a virtual environment to avoid conflicts:
 
 ```bash

@@ -1,4 +1,4 @@
-# Introduction
+# Home
 
 **yt-study** turns video content into readable, searchable knowledge.
 
@@ -8,9 +8,9 @@ In the age of video learning, "ctrl+f" doesn't work. Finding a specific configur
 
 ## The Problem
 
--   **Video is linear**: You can't skim a video like you can a blog post.
--   **Information is locked**: Code snippets, definitions, and commands are trapped in pixels.
--   **Context is lost**: Short summaries miss the "why" and "how".
+- **Video is linear**: You can't skim a video like you can a blog post.
+- **Information is locked**: Code snippets, definitions, and commands are trapped in pixels.
+- **Context is lost**: Short summaries miss the "why" and "how".
 
 ## The Solution
 
@@ -23,13 +23,13 @@ In the age of video learning, "ctrl+f" doesn't work. Finding a specific configur
 
 ## Use Cases
 
--   **Students**: Turn a semester's worth of recorded lectures into a study guide.
--   **Developers**: Extract code blocks and config steps from technical tutorials.
--   **Researchers**: Summarize long-form interviews or documentaries.
--   **Non-Native Speakers**: Consume content in your preferred language instantly.
+- **Students**: Turn a semester's worth of recorded lectures into a study guide.
+- **Developers**: Extract code blocks and config steps from technical tutorials.
+- **Researchers**: Summarize long-form interviews or documentaries.
+- **Non-Native Speakers**: Consume content in your preferred language instantly.
 
 ## Next Steps
 
--   [Installation Guide](installation)
--   [Configuration](configuration)
--   [CLI Usage](usage)
+- [Installation Guide](installation)
+- [Configuration](configuration)
+- [CLI Usage](usage)
