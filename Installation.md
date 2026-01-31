@@ -1,3 +1,5 @@
+# Installation Guide
+
 `yt-study` is a Python application compatible with **Python 3.10** and newer.
 
 ## Standard Installation

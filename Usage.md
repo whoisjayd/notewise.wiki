@@ -1,3 +1,5 @@
+# Usage Guide
+
 ## The `process` Command
 
 The core functionality of `yt-study` is the `process` command.

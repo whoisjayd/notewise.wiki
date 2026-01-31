@@ -1,3 +1,5 @@
+# Configuration
+
 `yt-study` leverages LiteLLM to support virtually any LLM provider.
 
 ## Setup Wizard
@@ -21,11 +23,20 @@ You can manually configure `yt-study` by creating or editing `~/.yt-study/config
 
 ### Core Settings
 
-| Variable                | Description                   | Default                   |
-| :---------------------- | :---------------------------- | :------------------------ |
-| `DEFAULT_MODEL`         | The LLM model string to use.  | `gemini/gemini-2.0-flash` |
-| `OUTPUT_DIR`            | Directory to save notes.      | `./output`                |
-| `MAX_CONCURRENT_VIDEOS` | Number of parallel downloads. | `5`                       |
+| Variable                | Description                                      | Default                   |
+| :---------------------- | :----------------------------------------------- | :------------------------ |
+| `DEFAULT_MODEL`         | The LLM model string to use.                     | `gemini/gemini-2.0-flash` |
+| `OUTPUT_DIR`            | Directory to save notes.                         | `./output`                |
+| `MAX_CONCURRENT_VIDEOS` | Number of parallel downloads.                    | `5`                       |
+
+### Advanced Tuning
+
+These settings control how transcripts are processed before being sent to the LLM.
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `CHUNK_SIZE` | Target size (in tokens) for transcript chunks. | `4000` |
+| `CHUNK_OVERLAP` | Overlap (in tokens) between chunks to preserve context. | `200` |
 
 ### API Keys
 

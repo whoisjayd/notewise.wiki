@@ -1,33 +1,38 @@
-**yt-study** turns video content into readable, searchable knowledge.
+# Welcome to yt-study
 
-In the age of video learning, "ctrl+f" doesn't work. Finding a specific configuration line mentioned 4 hours into a 10-hour tutorial is frustrating. Watching a video at 2x speed is still slow compared to reading.
+**yt-study** is an advanced CLI tool that transforms YouTube videos into high-quality, structured study notes using Large Language Models (LLMs).
 
-`yt-study` solves this by converting the audio track of any YouTube video into high-quality, structured Markdown notes.
+## 📚 Documentation Index
 
-## The Problem
+### 🚀 Getting Started
+-   [**Installation Guide**](Installation.md): Setup instructions for pip, uv, and source.
+-   [**Quick Start**](Usage.md#quick-start): Generate your first set of notes in minutes.
 
-- **Video is linear**: You can't skim a video like you can a blog post.
-- **Information is locked**: Code snippets, definitions, and commands are trapped in pixels.
-- **Context is lost**: Short summaries miss the "why" and "how".
+### ⚙️ Configuration & Customization
+-   [**Configuration Guide**](Configuration.md): Setup API keys, default models, and concurrency settings.
+-   [**Supported Models**](Configuration.md#advanced-model-selection): Choose between Gemini, GPT-4, Claude, and others.
 
-## The Solution
+### 📖 Usage Guides
+-   [**CLI Reference**](Usage.md): Comprehensive guide to commands and flags.
+-   [**Batch Processing**](Usage.md#3-batch-processing-file-input): How to process playlists and lists of URLs.
+-   [**Troubleshooting & FAQ**](FAQ.md): Solutions for common errors (IP blocks, missing transcripts).
 
-`yt-study` acts as an automated research assistant. It:
+### 🛠 Internals
+-   [**Architecture**](Architecture.md): Deep dive into the orchestrator, providers, and data flow.
 
-1.  **Listens** to the video (via transcripts).
-2.  **Understands** the structure (via chapters).
-3.  **Synthesizes** the information using LLMs.
-4.  **Preserves** the technical details you actually need.
+---
 
-## Use Cases
+## Why yt-study?
 
-- **Students**: Turn a semester's worth of recorded lectures into a study guide.
-- **Developers**: Extract code blocks and config steps from technical tutorials.
-- **Researchers**: Summarize long-form interviews or documentaries.
-- **Non-Native Speakers**: Consume content in your preferred language instantly.
+Video tutorials are great, but they are linear and hard to search. `yt-study` solves this by:
 
-## Next Steps
+1.  **Extracting Knowledge**: Converting audio transcripts into text.
+2.  **Structuring Content**: Using LLMs to organize information into headers, bullet points, and code blocks.
+3.  **Preserving Context**: Handling long videos via recursive chunking so no detail is lost.
+4.  **Breaking Down Barriers**: Translating foreign language content into English notes automatically.
 
-- [Installation Guide](installation)
-- [Configuration](configuration)
-- [CLI Usage](usage)
+## Community
+
+-   [GitHub Repository](https://github.com/whoisjayd/yt-study)
+-   [Report a Bug](https://github.com/whoisjayd/yt-study/issues/new?template=bug_report.yml)
+-   [Request a Feature](https://github.com/whoisjayd/yt-study/issues/new?template=feature_request.yml)
