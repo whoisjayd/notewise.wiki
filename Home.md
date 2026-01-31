@@ -5,20 +5,20 @@
 ## 📚 Documentation Index
 
 ### 🚀 Getting Started
--   [**Installation Guide**](Installation.md): Setup instructions for pip, uv, and source.
--   [**Quick Start**](Usage.md#quick-start): Generate your first set of notes in minutes.
+-   [**Installation Guide**](Installation): Setup instructions for pip, uv, and source.
+-   [**Quick Start**](Usage#quick-start): Generate your first set of notes in minutes.
 
 ### ⚙️ Configuration & Customization
--   [**Configuration Guide**](Configuration.md): Setup API keys, default models, and concurrency settings.
--   [**Supported Models**](Configuration.md#advanced-model-selection): Choose between Gemini, GPT-4, Claude, and others.
+-   [**Configuration Guide**](Configuration): Setup API keys, default models, and concurrency settings.
+-   [**Supported Models**](Configuration#advanced-model-selection): Choose between Gemini, GPT-4, Claude, and others.
 
 ### 📖 Usage Guides
--   [**CLI Reference**](Usage.md): Comprehensive guide to commands and flags.
--   [**Batch Processing**](Usage.md#3-batch-processing-file-input): How to process playlists and lists of URLs.
--   [**Troubleshooting & FAQ**](FAQ.md): Solutions for common errors (IP blocks, missing transcripts).
+-   [**CLI Reference**](Usage): Comprehensive guide to commands and flags.
+-   [**Batch Processing**](Usage#3-batch-processing-file-input): How to process playlists and lists of URLs.
+-   [**Troubleshooting & FAQ**](FAQ): Solutions for common errors (IP blocks, missing transcripts).
 
 ### 🛠 Internals
--   [**Architecture**](Architecture.md): Deep dive into the orchestrator, providers, and data flow.
+-   [**Architecture**](Architecture): Deep dive into the orchestrator, providers, and data flow.
 
 ---
 
