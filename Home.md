@@ -1,5 +1,3 @@
-# Welcome to yt-study
-
 **yt-study** is an advanced CLI tool that transforms YouTube videos into high-quality, structured study notes using Large Language Models (LLMs).
 
 ## 📚 Documentation Index

@@ -1,5 +1,3 @@
-# Configuration
-
 `yt-study` leverages LiteLLM to support virtually any LLM provider.
 
 ## Setup Wizard

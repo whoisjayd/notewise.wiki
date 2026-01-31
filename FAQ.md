@@ -1,5 +1,3 @@
-# Frequently Asked Questions (FAQ)
-
 ## General
 
 ### What is `yt-study`?
