@@ -22,6 +22,10 @@ The tool itself is open-source and free. However, it relies on LLM providers (li
 **Cause:** The video owner has explicitly disabled captions/transcripts for that video.
 **Solution:** Unfortunately, `yt-study` cannot generate notes without a transcript.
 
+### ⚪ No Chapters found
+**Cause:** Some videos don't have native YouTube chapters defined by the creator.
+**Solution:** `yt-study` now includes a **Synthetic Chapter Engine**. By default, it will use AI to identify logical sections in the transcript and generate chapters for you. You can disable this with `--no-synthetic`.
+
 ### 🟡 Error: "No transcript found in supported languages"
 **Cause:** The video does not have manual or auto-generated captions in the languages specified.
 **Solution:**
@@ -32,7 +36,7 @@ The tool itself is open-source and free. However, it relies on LLM providers (li
 **Cause:** The LLM output limit (`max_tokens`) might be too low, or the context window was exceeded.
 **Solution:**
 -   Try a model with a larger context window (e.g., `gemini-1.5-pro` or `claude-3-5-sonnet`).
--   In future versions, you can adjust `chunk_size` in the configuration.
+-   Adjust `chunk_size` in the configuration or use the `--chunk-size` flag to process smaller segments.
 
 ---
 

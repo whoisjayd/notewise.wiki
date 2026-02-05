@@ -78,6 +78,80 @@ Specify preferred transcript languages. `yt-study` tries to find a manual transc
 yt-study process "URL" -l hi -l en
 ```
 
+### `--temperature` / `-t`
+
+Override the LLM response temperature (default: 0.7). Range: 0.0 (precise/predictable) to 1.0 (creative/prolific).
+
+### `--max-tokens` / `-k`
+
+Set the maximum number of tokens for the LLM response. Useful for controlling costs or preventing truncated output on smaller models.
+
+### `--export-transcript` / `--raw`
+
+Save the raw, timestamped transcript to a text file in the output directory. Useful for verification or manual reference.
+
+### `--no-chapters`
+
+Disable the use of native YouTube chapters. `yt-study` will ignore any chapters provided by the video creator.
+
+### `--no-synthetic`
+
+Disable the generation of synthetic chapters. By default, if a video lacks native chapters, AI is used to identify logical sections.
+
+### `--chunk-size`
+
+Override the default token limit for transcript chunks (default: 4000).
+
+### `--chunk-overlap`
+
+Override the default token overlap between chunks (default: 200).
+
+---
+
+## Output Structure
+
+`yt-study` organizes all generated materials into a structured directory named after the video slug (`{title}_{video_id}`):
+
+```text
+output/
+└── {video_title}_{video_id}/
+    ├── {video_title}_{video_id}.md  # Final combined study notes
+    ├── {video_title}_transcript.txt  # Raw transcript (if --export-transcript is used)
+    ├── chapters/                     # Individual chapter notes (for videos > 1hr)
+    │   ├── 01_Introduction.md
+    │   ├── 02_Deep_Dive.md
+    │   └── ...
+    └── chunks/                       # Intermediate chunk notes (for multi-chunk processing)
+        ├── 01_chunk.md
+        ├── 02_chunk.md
+        └── ...
+```
+
+### Directory Logic
+
+- **`chapters/` folder**: Created only for videos longer than 1 hour where chapters (native or synthetic) are available.
+- **`chunks/` folder**: Created whenever the transcript is too long for a single LLM pass and must be processed in segments. Each file contains a segment of the notes before they are merged into the final document.
+
+
+### Metadata (YAML Frontmatter)
+
+Intermediate files in the `chunks/` directory include YAML frontmatter containing useful metadata:
+
+```markdown
+---
+{
+  "video_id": "dQw4w9WgXcQ",
+  "chunk_index": 1,
+  "total_chunks": 5,
+  "video_title": "Never Gonna Give You Up"
+}
+---
+
+# Chunk Content Starts Here...
+```
+
+This structure ensures that you not only get a polished final document but also have access to the granular building blocks used to create it.
+
 ---
 
 ## Handling Issues

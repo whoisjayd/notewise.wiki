@@ -26,6 +26,8 @@ You can manually configure `yt-study` by creating or editing `~/.yt-study/config
 | `DEFAULT_MODEL`         | The LLM model string to use.                     | `gemini/gemini-2.0-flash` |
 | `OUTPUT_DIR`            | Directory to save notes.                         | `./output`                |
 | `MAX_CONCURRENT_VIDEOS` | Number of parallel downloads.                    | `5`                       |
+| `TEMPERATURE`           | LLM response temperature (0.0 to 1.0).           | `0.7`                     |
+| `MAX_TOKENS`            | Maximum tokens for LLM responses.                | `None` (Model default)    |
 
 ### Advanced Tuning
 
