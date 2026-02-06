@@ -32,17 +32,14 @@ The heart of the application. It uses `asyncio.Semaphore` to manage a pool of wo
 
 It dynamically initializes the **Dashboard** with the exact number of needed workers (e.g., 1 row for a single video, 5 rows for a playlist), preventing UI clutter.
 
-### 2. Smart Chunker & Chapter Engine (`llm/generator.py`, `llm/chapters.py`)
+### 2. Smart Chunker (`llm/generator.py`)
 
-LLMs have context limits. The pipeline uses a sophisticated multi-stage strategy:
+LLMs have context limits. The chunker uses a recursive strategy to split transcripts:
 
-1.  **Chapter Identification**: Uses native YouTube chapters or the **SyntheticChapterEngine** (AI-powered) to identify logical sections.
-2.  **Chapter-Aware Chunking**: Splits transcripts while respecting chapter boundaries to maintain topical coherence.
-3.  **Recursive Chunking**: If a segment is still too long, it uses a recursive strategy:
-    - Split by **Sentence boundaries** (`. `).
-    - Split by **Newlines**.
-    - Split by **Spaces**.
-    - Hard split as a last resort.
+1.  Try splitting by **Sentence boundaries** (`. `).
+2.  If a sentence is too long, split by **Newlines**.
+3.  If still too long, split by **Spaces**.
+4.  Hard split as a last resort.
 
 It calculates token counts using model-specific tokenizers via `litellm`.
 
