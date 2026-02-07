@@ -1,62 +1,132 @@
+# FAQ
+
 ## General
 
 ### What is `yt-study`?
-It is a command-line tool that downloads YouTube transcripts and uses AI (LLMs) to generate structured, academic-quality notes.
 
-### Is it free?
-The tool itself is open-source and free. However, it relies on LLM providers (like OpenAI or Anthropic) which may cost money depending on your usage. We recommend **Google Gemini** (specifically `gemini-2.0-flash` or `gemini-1.5-flash`) as it currently offers a generous free tier.
+`yt-study` is a CLI that converts YouTube videos/playlists into structured Markdown notes using LLMs.
 
----
+### Is `yt-study` free?
+
+The project is open-source. LLM provider APIs may have usage costs depending on your account plan.
+
+### Which inputs are supported?
+
+- Single YouTube video URL
+- YouTube playlist URL
+- Text file with one URL per line (batch mode)
+
+## Setup and Configuration
+
+### Where is configuration stored?
+
+- `~/.yt-study/config.env`
+
+Check the active path with:
+
+```bash
+yt-study config-path
+```
+
+### How do I change model/provider settings?
+
+Run:
+
+```bash
+yt-study setup --force
+```
+
+You can also edit `DEFAULT_MODEL` and provider keys in `~/.yt-study/config.env`.
+
+### Which API key does a model require?
+
+Common mappings:
+
+- Gemini/Vertex -> `GEMINI_API_KEY`
+- OpenAI/GPT -> `OPENAI_API_KEY`
+- Claude/Anthropic -> `ANTHROPIC_API_KEY`
+- Groq -> `GROQ_API_KEY`
+- xAI/Grok -> `XAI_API_KEY`
+- Mistral -> `MISTRAL_API_KEY`
+
+## Usage
+
+### How do I process a playlist?
+
+```bash
+yt-study process "https://youtube.com/playlist?list=PLAYLIST_ID"
+```
+
+### How do I process many URLs at once?
+
+Create a text file and run:
+
+```bash
+yt-study process urls.txt
+```
+
+Each non-empty non-comment line is treated as an input URL.
+
+### Where are outputs written?
+
+By default to `./output`, or to your configured `OUTPUT_DIR`.
 
 ## Troubleshooting
 
-### 🔴 Error: "YouTube IP Block Detected"
-**Cause:** YouTube aggressively rate-limits requests from data center IP addresses (like AWS, GCP, Azure) and sometimes even residential IPs if too many requests are made quickly.
-**Solution:**
-1.  **Wait**: Pause for 1-2 hours.
-2.  **Concurrency**: Reduce `MAX_CONCURRENT_VIDEOS` in your config to `1` or `2`.
-3.  **VPN/Proxy**: Use a residential VPN or proxy service.
-4.  **Cookies**: (Coming Soon) Authenticated requests are less likely to be blocked.
+### I see YouTube IP block/rate-limit errors
 
-### 🟡 Error: "Transcripts Disabled"
-**Cause:** The video owner has explicitly disabled captions/transcripts for that video.
-**Solution:** Unfortunately, `yt-study` cannot generate notes without a transcript.
+Try:
 
-### 🟡 Error: "No transcript found in supported languages"
-**Cause:** The video does not have manual or auto-generated captions in the languages specified.
-**Solution:**
--   Try running with `-l en` (default) to see if English auto-generated captions exist.
--   The tool attempts to translate transcripts to English automatically, but this requires at least *one* source transcript to exist.
+1. Wait and retry later.
+2. Reduce `MAX_CONCURRENT_VIDEOS` (for example to `1` or `2`).
+3. Retry from a different network/IP.
 
-### ⚪ Output is cut off or incomplete
-**Cause:** The LLM output limit (`max_tokens`) might be too low, or the context window was exceeded.
-**Solution:**
--   Try a model with a larger context window (e.g., `gemini-1.5-pro` or `claude-3-5-sonnet`).
--   In future versions, you can adjust `chunk_size` in the configuration.
+### I get transcript-related errors
 
----
+Possible causes:
 
-## Configuration & Models
+- Transcripts disabled for the video.
+- No transcript available in preferred languages.
+- Video unavailable/restricted.
 
-### Which model should I use?
--   **Best Value**: `gemini/gemini-2.0-flash` (Fast, often free, large context).
--   **Best Quality**: `anthropic/claude-3-5-sonnet-20241022` (Excellent formatting and reasoning).
--   **Local/Private**: You can use Ollama models via LiteLLM (e.g., `ollama/llama3`), but performance varies.
+What to try:
 
-### How do I change the default model?
-Run `yt-study setup` again, or edit `~/.yt-study/config.env` and change `DEFAULT_MODEL`.
+1. Use `-l en` or set preferred languages.
+2. Verify captions exist on YouTube.
+3. Try a different video when captions are unavailable.
 
-### Can I process private playlists?
-Currently, `yt-study` only supports public and unlisted videos. Support for private playlists (requiring authentication cookies) is on the roadmap.
+### I get missing API key errors
 
----
+Run setup again:
 
-## Features
+```bash
+yt-study setup --force
+```
 
-### Does it support other sites (Twitch, Vimeo)?
-Not yet. Currently, it is optimized specifically for YouTube's transcript API.
+Then verify the key exists in `~/.yt-study/config.env`.
 
-### Can I export to Notion/Obsidian?
-The output files are standard Markdown (`.md`).
--   **Obsidian**: Just set your `OUTPUT_DIR` to your Obsidian vault.
--   **Notion**: You can copy-paste the markdown content. Direct Notion sync is planned for a future release.
+### My output looks incomplete
+
+Common reasons:
+
+- Provider/model output limits.
+- Transient provider/network failure.
+
+Try:
+
+1. Re-run the job.
+2. Switch to a model with larger context/output capacity.
+3. Adjust generation parameters in config (`TEMPERATURE`, `MAX_TOKENS`).
+
+## Output and Integrations
+
+### Can I use notes in Obsidian or Notion?
+
+Yes. Output files are standard Markdown.
+
+- Obsidian: set `OUTPUT_DIR` to your vault path.
+- Notion: import or paste Markdown.
+
+### Are other video platforms supported?
+
+Not currently. The pipeline is focused on YouTube.
