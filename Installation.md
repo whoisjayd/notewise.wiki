@@ -1,64 +1,134 @@
-`yt-study` is a Python application compatible with **Python 3.10** and newer.
+# Installation
 
-## Standard Installation
+`yt-study` requires Python 3.10 or newer.
 
-The recommended way to install is via `pip`:
+## Option 1: Install from PyPI
 
 ```bash
 pip install yt-study
 ```
 
-## Fast Installation (uv)
-
-If you use [uv](https://github.com/astral-sh/uv), you can run `yt-study` instantly without polluting your global environment:
+Verify:
 
 ```bash
-# Run once without installing
-uvx yt-study --help
+yt-study version
+```
 
-# Install as a permanent tool
+## Option 2: Run or Install with uv
+
+Run without a permanent install:
+
+```bash
+uvx yt-study --help
+```
+
+Install as a tool:
+
+```bash
 uv tool install yt-study
 ```
 
-## Development Installation
+## Option 3: Install from Source
 
-For contributors or those who want the latest bleeding-edge features:
-
-1.  **Clone the repository**:
-
-    ```bash
-    git clone https://github.com/whoisjayd/yt-study.git
-    cd yt-study
-    ```
-
-2.  **Install dependencies**:
-    We recommend using `uv` for fast syncing:
-    ```bash
-    uv sync
-    ```
-    Or standard pip:
-    ```bash
-    pip install -e .
-    ```
-
-## Troubleshooting
-
-### "Command not found"
-
-Ensure your Python user bin directory is in your `PATH`.
-
-- **Windows**: `%APPDATA%\Python\Python3x\Scripts`
-- **Linux/macOS**: `~/.local/bin`
-
-### Virtual Environments
-
-It is highly recommended to install `yt-study` in a virtual environment to avoid conflicts:
+Clone the repo and initialize the wiki submodule:
 
 ```bash
-python -m venv venv
-# Activate
-source venv/bin/activate  # Linux/macOS
-venv\Scripts\activate     # Windows
-# Install
-pip install yt-study
+git clone https://github.com/whoisjayd/yt-study.git
+cd yt-study
+git submodule update --init --recursive
+```
+
+Install dependencies:
+
+```bash
+make sync
+```
+
+Optional editable install:
+
+```bash
+make install
+```
+
+Contributor setup with hooks:
+
+```bash
+make install-dev
+```
+
+## First Run
+
+Create the runtime config file:
+
+```bash
+yt-study setup
+```
+
+This creates:
+
+```text
+~/.yt-study/config.env
+```
+
+The setup wizard currently prompts for:
+
+- provider/model
+- provider API key
+- output directory
+- max concurrent videos
+
+## Where Config Lives
+
+The application does not read a project-root `.env` file. The runtime config location is:
+
+```text
+~/.yt-study/config.env
+```
+
+You can confirm the active path with:
+
+```bash
+yt-study config-path
+```
+
+## Windows Notes
+
+- Use PowerShell, PowerShell 7, or Windows Terminal when possible.
+- If your terminal is using a legacy code page and Rich output fails with Unicode errors, switch to UTF-8 mode:
+
+```powershell
+chcp 65001
+```
+
+See [Troubleshooting](Troubleshooting) for terminal-specific notes.
+
+## Troubleshooting Installation
+
+### `yt-study` not found
+
+Make sure your scripts/tool bin directory is on `PATH`.
+
+- Windows: `%APPDATA%\\Python\\Python3x\\Scripts` or the `uv` tool install path
+- Linux/macOS: `~/.local/bin`
+
+### Dependency installation fails
+
+Check:
+
+- Python version is at least 3.10
+- `uv` is installed if you are using `make` targets that depend on it
+- the active virtual environment is the one you expect
+
+### Editable install is not picked up
+
+Re-run:
+
+```bash
+make install
+```
+
+or:
+
+```bash
+uv pip install -e .
 ```

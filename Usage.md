@@ -1,92 +1,226 @@
-## The `process` Command
+# Usage
 
-The core functionality of `yt-study` is the `process` command.
+The main command is:
 
 ```bash
 yt-study process [OPTIONS] URL_OR_FILE
 ```
 
-### 1. Processing a Single Video
+`URL_OR_FILE` can be:
+
+- a single YouTube video URL
+- a playlist URL
+- a text file containing one URL per line
+
+## Command Reference
+
+### `yt-study setup`
+
+Runs the interactive setup wizard.
+
+```bash
+yt-study setup
+yt-study setup --force
+```
+
+### `yt-study process`
+
+Generate notes from a video, playlist, or batch file.
 
 ```bash
 yt-study process "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 ```
 
-**What Happens:**
+### `yt-study config-path`
 
-- A dynamic dashboard appears showing metadata fetching.
-- The video transcript is downloaded (handling auto-translation if needed).
-- If chapters are detected, notes are generated per chapter.
-- A final summary table shows success/failure status.
-
-### 2. Processing a Playlist
+Show the runtime config file location.
 
 ```bash
-yt-study process "https://www.youtube.com/playlist?list=PL..."
+yt-study config-path
 ```
 
-**What Happens:**
+### `yt-study version`
 
-- Metadata for all videos is fetched in parallel.
-- Videos are processed concurrently (up to `MAX_CONCURRENT_VIDEOS`).
-- The dashboard shows real-time status for each active worker thread.
-- Failed videos (e.g., due to IP blocks) are skipped and reported in the summary.
+Show the installed CLI version.
 
-### 3. Batch Processing (File Input)
+```bash
+yt-study version
+```
 
-If you have a list of disparate videos, save them to a file (e.g., `links.txt`):
+## `process` Options
+
+### `--model`, `-m`
+
+Override the configured model for one run.
+
+```bash
+yt-study process "URL" -m gemini/gemini-2.0-flash
+yt-study process "URL" -m gpt-4o
+```
+
+### `--output`, `-o`
+
+Override the output directory.
+
+```bash
+yt-study process "URL" -o ./course-notes
+```
+
+### `--language`, `-l`
+
+Declare preferred transcript languages. This option can be repeated.
+
+```bash
+yt-study process "URL" -l hi -l en
+```
+
+### `--temperature`, `-t`
+
+Override the generation temperature for one run.
+
+```bash
+yt-study process "URL" -t 0.4
+```
+
+Valid range: `0.0` to `1.0`.
+
+### `--max-tokens`, `-k`
+
+Override the maximum response tokens for one run.
+
+```bash
+yt-study process "URL" -k 2500
+```
+
+## Single Video Flow
+
+Example:
+
+```bash
+yt-study process "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+```
+
+What happens:
+
+1. The URL parser extracts the video ID.
+2. The pipeline fetches title, duration, and chapters.
+3. The transcript fetcher tries manual captions, generated captions, other languages, and translation when appropriate.
+4. The generator decides between:
+   - chapter mode for long videos with chapters
+   - chunked single-file mode for everything else
+5. Markdown is written to the output directory.
+
+## Playlist Flow
+
+Example:
+
+```bash
+yt-study process "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+```
+
+What happens:
+
+1. The playlist name is fetched.
+2. Video IDs are extracted from the playlist.
+3. A sanitized playlist folder is created under the selected output directory.
+4. Videos are processed concurrently up to `MAX_CONCURRENT_VIDEOS`.
+5. The dashboard shows active worker slots and recent completions/failures.
+
+## Batch File Flow
+
+Example `urls.txt`:
 
 ```text
-https://youtu.be/video1
-https://youtu.be/video2
-# This is a comment
-https://youtu.be/video3
+# comments are allowed
+https://www.youtube.com/watch?v=VIDEO_1
+
+https://www.youtube.com/playlist?list=PLAYLIST_ID
+https://youtu.be/VIDEO_2
 ```
 
 Run:
 
 ```bash
-yt-study process links.txt
+yt-study process urls.txt
 ```
 
----
+Rules:
 
-## Options & Flags
+- empty lines are ignored
+- lines starting with `#` are ignored
+- each remaining line is processed as an independent input
+- batch mode processes entries sequentially at the file level, while playlists still process contained videos concurrently
 
-### `--output` / `-o`
+## Output Behavior
 
-Specify a custom directory for the generated notes.
+### Standard output
+
+Shorter videos or videos without chapter mode produce:
+
+```text
+output/
+  Video Title.md
+```
+
+### Chapter mode
+
+Videos longer than one hour with detected chapters produce:
+
+```text
+output/
+  Video Title/
+    01_Intro.md
+    02_Setup.md
+    03_Implementation.md
+```
+
+### Filename sanitization
+
+Unsafe characters such as `< > : " / \\ | ? *` are removed. Titles are trimmed and limited to 100 characters.
+
+## Dashboard and Summary
+
+During processing, the CLI renders a Rich live dashboard that includes:
+
+- total progress
+- active worker statuses
+- recent completions
+- recent failures
+
+After the live dashboard closes, the CLI prints a summary table for recent successes and failures.
+
+## Practical Examples
+
+Single video with custom model:
 
 ```bash
-yt-study process "URL" -o ~/Documents/StudyNotes
+yt-study process "https://youtu.be/dQw4w9WgXcQ" -m openai/gpt-4o-mini
 ```
 
-### `--model` / `-m`
-
-Override the default LLM model for this specific run.
+Single video with explicit output directory:
 
 ```bash
-yt-study process "URL" -m gpt-4-turbo
+yt-study process "https://youtu.be/dQw4w9WgXcQ" -o ./notes
 ```
 
-### `--language` / `-l`
-
-Specify preferred transcript languages. `yt-study` tries to find a manual transcript in this language first. If not found, it falls back to auto-generated, then translation.
+Playlist with lower temperature:
 
 ```bash
-# Prefer Hindi, then English
-yt-study process "URL" -l hi -l en
+yt-study process "https://youtube.com/playlist?list=PLAYLIST_ID" -t 0.3
 ```
 
----
+Video with explicit transcript language order:
 
-## Handling Issues
+```bash
+yt-study process "https://youtu.be/dQw4w9WgXcQ" -l en -l es
+```
 
-### IP Blocking
+## Common Failure Modes
 
-If you see a red warning: `🚫 YouTube IP Block Detected`, it means YouTube is rate-limiting your requests (common with cloud IPs).
-**Solution**: Use a residential proxy or VPN, or wait ~1 hour before retrying.
+- invalid input URL
+- missing API key for the selected model
+- transcript unavailable or disabled
+- YouTube IP block or rate limiting
+- partial playlist failure due to unavailable items
 
-### "Transcripts Disabled"
-
-Some videos have captions completely disabled by the creator. `yt-study` cannot process these videos.
+See [Troubleshooting](Troubleshooting) for recovery paths.

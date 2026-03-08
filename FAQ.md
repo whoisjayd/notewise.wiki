@@ -4,31 +4,95 @@
 
 ### What is `yt-study`?
 
-`yt-study` is a CLI that converts YouTube videos/playlists into structured Markdown notes using LLMs.
+It is a Python CLI that converts YouTube videos, playlists, and URL batches into Markdown study notes using transcript extraction plus LLM-based structuring.
 
-### Is `yt-study` free?
+### What outputs does it generate?
 
-The project is open-source. LLM provider APIs may have usage costs depending on your account plan.
+- one Markdown file per video for standard runs
+- one Markdown file per chapter for long videos with chapters
+- nested output when playlists are processed
 
-### Which inputs are supported?
+### Is it free?
 
-- Single YouTube video URL
-- YouTube playlist URL
-- Text file with one URL per line (batch mode)
+The CLI is open source. Provider API usage may incur costs depending on the model and account you use.
 
-## Setup and Configuration
+## Inputs and Commands
 
-### Where is configuration stored?
+### What inputs are supported?
 
-- `~/.yt-study/config.env`
+- single YouTube video URLs
+- playlist URLs
+- text files with one URL per line
 
-Check the active path with:
+### How do I see the config file path?
 
 ```bash
 yt-study config-path
 ```
 
-### How do I change model/provider settings?
+### How do I re-run setup?
+
+```bash
+yt-study setup --force
+```
+
+## Configuration
+
+### Where is configuration stored?
+
+```text
+~/.yt-study/config.env
+```
+
+### Does the app read `.env` from the repository root?
+
+No. The runtime loader reads `~/.yt-study/config.env` and environment variables.
+
+### Which keys are officially supported by the runtime config loader?
+
+- `DEFAULT_MODEL`
+- `OUTPUT_DIR`
+- `MAX_CONCURRENT_VIDEOS`
+- `TEMPERATURE`
+- `MAX_TOKENS`
+- `GEMINI_API_KEY`
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `GROQ_API_KEY`
+- `XAI_API_KEY`
+- `MISTRAL_API_KEY`
+
+### Which provider key does my model need?
+
+| Model family | Key |
+| --- | --- |
+| Gemini / Vertex | `GEMINI_API_KEY` |
+| GPT / OpenAI | `OPENAI_API_KEY` |
+| Claude / Anthropic | `ANTHROPIC_API_KEY` |
+| Groq | `GROQ_API_KEY` |
+| Grok / xAI | `XAI_API_KEY` |
+| Mistral | `MISTRAL_API_KEY` |
+
+## Processing Behavior
+
+### When does chapter mode activate?
+
+When both of these are true:
+
+- the video is longer than 3600 seconds
+- chapters are available
+
+### What happens if title lookup fails?
+
+The pipeline falls back to the raw video ID for naming.
+
+### What happens if one playlist item fails?
+
+The pipeline continues processing the other videos and reports failures in the final summary.
+
+## Troubleshooting
+
+### I get a missing API key error
 
 Run:
 
@@ -36,97 +100,55 @@ Run:
 yt-study setup --force
 ```
 
-You can also edit `DEFAULT_MODEL` and provider keys in `~/.yt-study/config.env`.
+Or add the required key manually to `~/.yt-study/config.env`.
 
-### Which API key does a model require?
+### I get transcript errors
 
-Common mappings:
+Common causes:
 
-- Gemini/Vertex -> `GEMINI_API_KEY`
-- OpenAI/GPT -> `OPENAI_API_KEY`
-- Claude/Anthropic -> `ANTHROPIC_API_KEY`
-- Groq -> `GROQ_API_KEY`
-- xAI/Grok -> `XAI_API_KEY`
-- Mistral -> `MISTRAL_API_KEY`
+- captions disabled
+- no transcript in preferred languages
+- video unavailable or restricted
+- temporary YouTube failures
 
-## Usage
+See [Troubleshooting](Troubleshooting) for recovery steps.
 
-### How do I process a playlist?
-
-```bash
-yt-study process "https://youtube.com/playlist?list=PLAYLIST_ID"
-```
-
-### How do I process many URLs at once?
-
-Create a text file and run:
-
-```bash
-yt-study process urls.txt
-```
-
-Each non-empty non-comment line is treated as an input URL.
-
-### Where are outputs written?
-
-By default to `./output`, or to your configured `OUTPUT_DIR`.
-
-## Troubleshooting
-
-### I see YouTube IP block/rate-limit errors
+### I see YouTube IP block or request block errors
 
 Try:
 
-1. Wait and retry later.
-2. Reduce `MAX_CONCURRENT_VIDEOS` (for example to `1` or `2`).
-3. Retry from a different network/IP.
+1. waiting and retrying later
+2. lowering `MAX_CONCURRENT_VIDEOS`
+3. switching networks or IP addresses
 
-### I get transcript-related errors
+### My Windows terminal crashes on Unicode output
 
-Possible causes:
+Use Windows Terminal or PowerShell 7, or switch to UTF-8 code page:
 
-- Transcripts disabled for the video.
-- No transcript available in preferred languages.
-- Video unavailable/restricted.
-
-What to try:
-
-1. Use `-l en` or set preferred languages.
-2. Verify captions exist on YouTube.
-3. Try a different video when captions are unavailable.
-
-### I get missing API key errors
-
-Run setup again:
-
-```bash
-yt-study setup --force
+```powershell
+chcp 65001
 ```
 
-Then verify the key exists in `~/.yt-study/config.env`.
+### Where are logs stored?
 
-### My output looks incomplete
+Normally:
 
-Common reasons:
+```text
+~/.yt-study/logs/
+```
 
-- Provider/model output limits.
-- Transient provider/network failure.
+Fallback:
 
-Try:
+```text
+./logs/
+```
 
-1. Re-run the job.
-2. Switch to a model with larger context/output capacity.
-3. Adjust generation parameters in config (`TEMPERATURE`, `MAX_TOKENS`).
+## Contributing
 
-## Output and Integrations
+### Where is the contributor workflow documented?
 
-### Can I use notes in Obsidian or Notion?
+See:
 
-Yes. Output files are standard Markdown.
-
-- Obsidian: set `OUTPUT_DIR` to your vault path.
-- Notion: import or paste Markdown.
-
-### Are other video platforms supported?
-
-Not currently. The pipeline is focused on YouTube.
+- [Development](Development)
+- [`CONTRIBUTING.md`](../CONTRIBUTING.md)
+- [`AGENTS.md`](../AGENTS.md)

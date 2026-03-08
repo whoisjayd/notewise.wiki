@@ -1,36 +1,71 @@
-**yt-study** is an advanced CLI tool that transforms YouTube videos into high-quality, structured study notes using Large Language Models (LLMs).
+# yt-study Wiki
 
-## 📚 Documentation Index
+This wiki documents the current `yt-study` codebase, CLI behavior, configuration model, contributor workflow, and known operational issues.
 
-### 🚀 Getting Started
--   [**Installation Guide**](Installation): Setup instructions for pip, uv, and source.
--   [**Quick Start**](Usage#quick-start): Generate your first set of notes in minutes.
+## Start Here
 
-### ⚙️ Configuration & Customization
--   [**Configuration Guide**](Configuration): Setup API keys, default models, and concurrency settings.
--   [**Supported Models**](Configuration#advanced-model-selection): Choose between Gemini, GPT-4, Claude, and others.
+- [Installation](Installation)
+- [Usage](Usage)
+- [Configuration](Configuration)
+- [Architecture](Architecture)
+- [Development](Development)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
 
-### 📖 Usage Guides
--   [**CLI Reference**](Usage): Comprehensive guide to commands and flags.
--   [**Batch Processing**](Usage#3-batch-processing-file-input): How to process playlists and lists of URLs.
--   [**Troubleshooting & FAQ**](FAQ): Solutions for common errors (IP blocks, missing transcripts).
+## Project Summary
 
-### 🛠 Internals
--   [**Architecture**](Architecture): Deep dive into the orchestrator, providers, and data flow.
+`yt-study` is a Python CLI that turns YouTube videos, playlists, and URL batches into Markdown study notes using:
 
----
+- `Typer` for the CLI
+- `Rich` for the live terminal dashboard
+- `LiteLLM` for model/provider abstraction
+- `youtube-transcript-api` for transcript retrieval
+- `pytubefix` for metadata, playlist expansion, and chapter discovery
 
-## Why yt-study?
+## Main User Flows
 
-Video tutorials are great, but they are linear and hard to search. `yt-study` solves this by:
+### First-time setup
 
-1.  **Extracting Knowledge**: Converting audio transcripts into text.
-2.  **Structuring Content**: Using LLMs to organize information into headers, bullet points, and code blocks.
-3.  **Preserving Context**: Handling long videos via recursive chunking so no detail is lost.
-4.  **Breaking Down Barriers**: Translating foreign language content into English notes automatically.
+1. Install the package.
+2. Run `yt-study setup`.
+3. Save `DEFAULT_MODEL`, the matching API key, `OUTPUT_DIR`, and `MAX_CONCURRENT_VIDEOS`.
+4. Run `yt-study process "URL"`.
 
-## Community
+### Single video
 
--   [GitHub Repository](https://github.com/whoisjayd/yt-study)
--   [Report a Bug](https://github.com/whoisjayd/yt-study/issues/new?template=bug_report.yml)
--   [Request a Feature](https://github.com/whoisjayd/yt-study/issues/new?template=feature_request.yml)
+1. Parse the URL.
+2. Fetch title, duration, and chapters.
+3. Fetch transcript with fallback logic.
+4. Generate one Markdown file or per-chapter files.
+
+### Playlist or batch file
+
+1. Expand the input into multiple video IDs.
+2. Process videos concurrently through the core pipeline.
+3. Show progress in the dashboard.
+4. Summarize successes and failures after the run completes.
+
+## Core Behaviors Worth Knowing
+
+- Long videos with chapters switch to per-chapter output when the duration is greater than `3600` seconds and chapters exist.
+- Other videos use transcript chunking with overlap before LLM generation.
+- Config is loaded from `~/.yt-study/config.env`, then overridden by environment variables.
+- Logs are written to `~/.yt-study/logs/yt-study-{timestamp}.log`, with a fallback to `./logs`.
+- The wiki itself is maintained as a Git submodule.
+
+## Docs by Audience
+
+For end users:
+
+- [Installation](Installation)
+- [Usage](Usage)
+- [Configuration](Configuration)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+
+For contributors:
+
+- [Architecture](Architecture)
+- [Development](Development)
+- [`CONTRIBUTING.md`](../CONTRIBUTING.md)
+- [`AGENTS.md`](../AGENTS.md)
