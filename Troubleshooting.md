@@ -1,14 +1,35 @@
 # Troubleshooting
 
+<<<<<<< HEAD
 This page focuses on operational failures you are likely to hit while using `yt-study`.
+=======
+> Recovery guide for the most common `yt-study` failures.
+
+---
+
+## Quick Triage
+
+| Symptom | Likely cause | First thing to try |
+| --- | --- | --- |
+| Missing API key error | model/provider mismatch | rerun `yt-study setup --force` |
+| Transcript fetch failure | captions unavailable or disabled | retry with `-l en` |
+| Playlist extraction failure | inaccessible playlist or unstable YouTube response | retry later |
+| IP block/request block | YouTube throttling | reduce concurrency |
+| Unicode terminal crash | legacy Windows console encoding | use `chcp 65001` or Windows Terminal |
+>>>>>>> 1fcba69 (update wiki docs)
 
 ## Missing API Key
 
 Symptoms:
 
 - CLI exits before processing starts
+<<<<<<< HEAD
 - message mentions `Missing API Key`
 - output names the expected environment variable
+=======
+- output mentions `Missing API Key`
+- message names the expected environment variable
+>>>>>>> 1fcba69 (update wiki docs)
 
 Fix:
 
@@ -115,7 +136,11 @@ What to try:
 1. re-run the same job
 2. increase or unset `MAX_TOKENS`
 3. switch to a stronger or longer-context model
+<<<<<<< HEAD
 4. verify the source video transcript quality on YouTube
+=======
+4. verify transcript quality on YouTube
+>>>>>>> 1fcba69 (update wiki docs)
 
 ## Config Seems Ignored
 
@@ -127,7 +152,11 @@ Checks:
 
 Remember:
 
+<<<<<<< HEAD
 - environment variables take precedence over file values
+=======
+- environment variables take precedence over config file values
+>>>>>>> 1fcba69 (update wiki docs)
 
 ## Terminal or Unicode Issues on Windows
 
@@ -146,7 +175,11 @@ What to try:
 chcp 65001
 ```
 
+<<<<<<< HEAD
 4. ensure your terminal font supports Unicode glyphs
+=======
+4. ensure the terminal font supports Unicode glyphs
+>>>>>>> 1fcba69 (update wiki docs)
 
 ## Logs
 
@@ -168,4 +201,8 @@ Each session writes a timestamped file:
 yt-study-YYYY-MM-DD_HH-MM-SS.log
 ```
 
+<<<<<<< HEAD
 If a command fails and the terminal output is too short, inspect the session log next.
+=======
+If terminal output is too short to diagnose a failure, inspect the session log next.
+>>>>>>> 1fcba69 (update wiki docs)
