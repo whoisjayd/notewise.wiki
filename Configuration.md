@@ -97,15 +97,6 @@ GEMINI_API_KEY=your_key_here
 | `grok`, `xai` | `XAI_API_KEY` |
 | `mistral` | `MISTRAL_API_KEY` |
 
-<<<<<<< HEAD
-If the CLI can map the selected model to a provider key and the key is missing, `yt-study process` exits early with a helpful error.
-
-## Values That Are Defaults in Code
-
-These values exist in `Config`, but are not currently loaded from `config.env` as standalone keys:
-
-| Field | Current default | Where it is used |
-=======
 If the CLI can map the selected model to a provider key and the key is missing, `yt-study process` exits early with a clear error.
 
 ---
@@ -115,41 +106,12 @@ If the CLI can map the selected model to a provider key and the key is missing, 
 These values exist in `Config`, but are currently code-level defaults rather than first-class `config.env` keys:
 
 | Field | Current default | Used for |
->>>>>>> 1fcba69 (update wiki docs)
 | --- | --- | --- |
 | `default_languages` | `["en"]` | transcript preference order |
 | `chunk_size` | `4000` | transcript chunking |
 | `chunk_overlap` | `200` | chunk overlap |
 | `chapter_generation_min_duration` | `3600` | chapter-mode threshold |
 
-<<<<<<< HEAD
-Documenting them matters because they shape runtime behavior, but today they are code-level defaults rather than user-configurable file keys.
-
-## Validation Rules
-
-### `MAX_CONCURRENT_VIDEOS`
-
-- parsed as `int`
-- invalid values log a warning and fall back to the default
-
-### `TEMPERATURE`
-
-- parsed as `float`
-- must remain within `0.0` to `1.0`
-- invalid or out-of-range values fall back to `0.7`
-
-### `MAX_TOKENS`
-
-- parsed as `int`
-- must be `>= 1`
-- invalid or negative values become `None`
-
-## Setup Wizard
-
-The interactive setup wizard lives in `src/yt_study/setup_wizard.py`.
-
-It currently writes:
-=======
 This distinction matters when updating docs or contributor guidance: these values affect behavior, but they are not presently loaded from `config.env`.
 
 ## Validation Rules
@@ -163,7 +125,6 @@ This distinction matters when updating docs or contributor guidance: these value
 ## Setup Wizard
 
 The interactive setup wizard writes:
->>>>>>> 1fcba69 (update wiki docs)
 
 - `DEFAULT_MODEL`
 - the selected provider key
@@ -179,11 +140,7 @@ yt-study setup --force
 
 ## Environment Overrides
 
-<<<<<<< HEAD
-Environment variables win over values in `~/.yt-study/config.env`.
-=======
 Environment variables override values from `~/.yt-study/config.env`.
->>>>>>> 1fcba69 (update wiki docs)
 
 Example:
 
@@ -193,12 +150,6 @@ DEFAULT_MODEL=openai/gpt-4o yt-study process "URL"
 
 ## Operational Notes
 
-<<<<<<< HEAD
-- The root `.env` file in the repository is not used by the application runtime.
-- `Config` also syncs supported provider keys back into `os.environ` so LiteLLM can access them.
-- If you add new provider support in code, update `ALLOWED_KEYS`, `get_api_key_name_for_model()`, and `_sync_env_vars()` together.
-=======
 - The repository root `.env` is not used by the runtime.
 - Supported provider keys are synced back into `os.environ` for LiteLLM.
 - If you add provider support in code, update `ALLOWED_KEYS`, `get_api_key_name_for_model()`, and `_sync_env_vars()` together.
->>>>>>> 1fcba69 (update wiki docs)
