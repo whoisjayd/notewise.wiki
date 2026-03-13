@@ -167,10 +167,15 @@ output/
 
 ### Local cache behavior
 
-- each output directory has a SQLite cache file: `.yt_study_cache.db`
+- one global cache DB is stored at `~/.yt-study/.yt_study_cache.db`
 - processed videos are skipped on reruns when cache records exist
 - use `--force` to bypass cache and regenerate notes
-- legacy `.yt_study_processed.json` entries are auto-migrated into SQLite cache
+
+### Cost summary
+
+- each run prints a `Cost Summary` table after completion
+- includes prompt tokens, completion tokens, total tokens
+- includes transcript fetch time and generation time (seconds)
 
 ## Dashboard and Summary
 

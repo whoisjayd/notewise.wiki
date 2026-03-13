@@ -172,13 +172,13 @@ Symptoms:
 
 What to check:
 
-1. `yt-study` uses `{OUTPUT_DIR}/.yt_study_cache.db` to track processed videos
+1. `yt-study` stores cache state in `~/.yt-study/.yt_study_cache.db`
 2. cached rows are keyed by `video_id`, not filename
 
 What to try:
 
 1. re-run with `--force` to bypass cache for this run
-2. remove `.yt_study_cache.db` in the output directory to reset cache state
+2. remove `~/.yt-study/.yt_study_cache.db` to reset cache state
 
 ## Config Seems Ignored
 
