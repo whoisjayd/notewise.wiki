@@ -170,6 +170,7 @@ output/
 - each output directory has a SQLite cache file: `.yt_study_cache.db`
 - processed videos are skipped on reruns when cache records exist
 - use `--force` to bypass cache and regenerate notes
+- legacy `.yt_study_processed.json` entries are auto-migrated into SQLite cache
 
 ## Dashboard and Summary
 
