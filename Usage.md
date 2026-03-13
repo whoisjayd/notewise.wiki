@@ -165,6 +165,12 @@ output/
 - repeated whitespace is collapsed
 - names are limited to 100 characters
 
+### Local cache behavior
+
+- each output directory has a SQLite cache file: `.yt_study_cache.db`
+- processed videos are skipped on reruns when cache records exist
+- use `--force` to bypass cache and regenerate notes
+
 ## Dashboard and Summary
 
 During processing, the CLI shows:

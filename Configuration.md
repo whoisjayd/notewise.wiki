@@ -130,3 +130,5 @@ DEFAULT_MODEL=openai/gpt-4o yt-study process "URL"
 - The repository root `.env` is not used by runtime.
 - OAuth token cache includes an expiry timestamp handled by `pytubefix`.
 - Transcript cookies are best-effort; upstream support may change.
+- The pipeline stores local cache data in `{OUTPUT_DIR}/.yt_study_cache.db`.
+- Use `--force` to bypass cache-based skips and reprocess videos.
