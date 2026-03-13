@@ -174,7 +174,7 @@ output/
 ### Cost summary
 
 - each run prints a `Cost Summary` table after completion
-- includes prompt tokens, completion tokens, total tokens
+- includes prompt tokens, completion tokens, total tokens, and estimated USD cost
 - includes transcript fetch time and generation time (seconds)
 
 ## Dashboard and Summary

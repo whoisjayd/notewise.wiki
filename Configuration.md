@@ -132,4 +132,5 @@ DEFAULT_MODEL=openai/gpt-4o yt-study process "URL"
 - Transcript cookies are best-effort; upstream support may change.
 - The pipeline stores local cache data in `~/.yt-study/.yt_study_cache.db`.
 - Use `--force` to bypass cache-based skips and reprocess videos.
-- The CLI prints a Cost Summary table (prompt/completion/total tokens and timings).
+- The CLI prints a Cost Summary table (prompt/completion/total tokens,
+  LiteLLM-estimated USD cost, and timings).
