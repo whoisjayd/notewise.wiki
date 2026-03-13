@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Missing API key error | model/provider mismatch | rerun `yt-study setup --force` |
 | Transcript fetch failure | captions unavailable or disabled | retry with `-l en` |
+| Private/age-gated access failure | unauthenticated YouTube requests | use `--use-oauth` and/or `--cookies` |
 | Playlist extraction failure | inaccessible playlist or unstable YouTube response | retry later |
 | IP block/request block | YouTube throttling | reduce concurrency |
 | Unicode terminal crash | legacy Windows console encoding | use `chcp 65001` or Windows Terminal |
@@ -55,6 +56,39 @@ yt-study process "URL" -l hi -l en
 ```
 
 The transcript fetcher already tries manual captions, generated captions, other languages, and translation to English when possible.
+
+## Private or Age-Gated Content
+
+Symptoms:
+
+- metadata looks incomplete for videos you can access in browser
+- private playlist extraction fails
+- age-gated transcript paths fail
+
+What to try:
+
+1. enable OAuth for metadata/playlist calls:
+
+```bash
+yt-study process "URL" --use-oauth --save-oauth-token
+```
+
+2. optionally pass transcript cookies (best-effort):
+
+```bash
+yt-study process "URL" --cookies ./cookies.txt
+```
+
+3. if OAuth cache appears stale, allow one automatic reset:
+
+```bash
+yt-study process "URL" --auto-refresh-oauth-token
+```
+
+Notes:
+
+- `pytubefix` caches OAuth tokens with an expiry timestamp and attempts refresh.
+- `youtube-transcript-api` cookie auth can break when YouTube internals change.
 
 ## YouTube IP Block or Request Block
 

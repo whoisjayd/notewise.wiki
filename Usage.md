@@ -35,6 +35,11 @@ yt-study process [OPTIONS] URL_OR_FILE
 | `--language`, `-l` | Preferred transcript languages, repeatable |
 | `--temperature`, `-t` | Override generation temperature |
 | `--max-tokens`, `-k` | Override maximum response tokens |
+| `--cookies` | Cookies.txt path for best-effort transcript auth |
+| `--use-oauth` / `--no-use-oauth` | Toggle pytubefix OAuth for metadata/playlist calls |
+| `--token-file` | OAuth token cache file path |
+| `--save-oauth-token` / `--no-save-oauth-token` | Toggle OAuth token cache writes |
+| `--auto-refresh-oauth-token` / `--no-auto-refresh-oauth-token` | Toggle stale token cache reset-and-retry |
 
 ## Quick Examples
 
@@ -72,6 +77,18 @@ Generation tuning:
 
 ```bash
 yt-study process "URL" -t 0.4 -k 2500
+```
+
+OAuth auth for private/age-gated metadata and playlists:
+
+```bash
+yt-study process "URL" --use-oauth --save-oauth-token
+```
+
+Best-effort transcript cookies:
+
+```bash
+yt-study process "URL" --cookies ./cookies.txt
 ```
 
 ---
