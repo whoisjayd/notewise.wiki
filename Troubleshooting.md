@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Missing API key error | model/provider mismatch | rerun `yt-study setup --force` |
 | Transcript fetch failure | captions unavailable or disabled | retry with `-l en` |
+| Private/age-gated access failure | sign-in-only YouTube content | make the video unlisted or public |
 | Playlist extraction failure | inaccessible playlist or unstable YouTube response | retry later |
 | IP block/request block | YouTube throttling | reduce concurrency |
 | Unicode terminal crash | legacy Windows console encoding | use `chcp 65001` or Windows Terminal |
@@ -55,6 +56,26 @@ yt-study process "URL" -l hi -l en
 ```
 
 The transcript fetcher already tries manual captions, generated captions, other languages, and translation to English when possible.
+
+## Private or Sign-In-Only Content
+
+Symptoms:
+
+- metadata looks incomplete for videos you can access in browser
+- private playlist extraction fails
+- transcript access reports the content needs sign-in or is unavailable publicly
+
+What to try:
+
+1. if you control the video, make it unlisted or public and rerun
+2. verify the URL loads without signing in
+3. use a public copy of the video or playlist when possible
+4. export transcript text outside `yt-study` first if the source must stay private
+
+Notes:
+
+- `yt-study` now supports public or unlisted YouTube access paths.
+- OAuth and cookie-based YouTube auth were removed because the upstream flows were unstable.
 
 ## YouTube IP Block or Request Block
 
@@ -179,5 +200,11 @@ Each session writes a timestamped file:
 ```text
 yt-study-YYYY-MM-DD_HH-MM-SS.log
 ```
+
+Terminal failures are intentionally simplified for non-technical users:
+
+- the terminal shows a clean failure summary
+- the current session log path is printed with that summary
+- full technical details and tracebacks stay in the session log
 
 If terminal output is too short to diagnose a failure, inspect the session log next.

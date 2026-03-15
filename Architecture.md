@@ -80,7 +80,10 @@ CLI
 CLI
   -> read file lines
   -> ignore blanks and comments
-  -> process each remaining entry
+  -> parse each remaining entry as a video URL or playlist URL
+  -> expand playlist entries into per-video jobs
+  -> run all batch video jobs through one shared worker pool
+  -> collect failed or private entries for the final batch summary
 ```
 
 ## Pipeline Events
@@ -113,6 +116,12 @@ Pipeline-level events use an empty `video_id` sentinel.
 - uses `asyncio.gather(...)` to await them
 - uses `asyncio.Semaphore(config.max_concurrent_videos)` to cap concurrency
 - emits pipeline start/complete events
+
+Concurrency differs slightly by input type:
+
+- direct playlist runs process playlist video IDs concurrently in one pipeline run
+- batch files flatten playlist entries into the same shared batch worker pool
+- a failed or private batch item does not stop the remaining batch jobs
 
 Blocking library calls from `pytubefix` and `youtube-transcript-api` are pushed through `asyncio.to_thread(...)`.
 
@@ -226,3 +235,6 @@ Logging is configured in `cli.py`.
 - session log files go to `~/.yt-study/logs`
 - fallback goes to `./logs` when home is not writable
 - console output shows warning-level and higher messages
+- successful runs print summaries and cost output in the terminal
+- failed runs print a simplified user-facing failure summary plus the current log path
+- detailed tracebacks stay in the session log instead of the terminal

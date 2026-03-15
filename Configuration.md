@@ -1,16 +1,10 @@
 # Configuration
 
-<<<<<<< HEAD
-The runtime configuration is managed by `src/yt_study/core/config.py`.
-
-## Config Sources and Precedence
-=======
 > Reference for the real runtime config model implemented in `src/yt_study/core/config.py`.
 
 ---
 
 ## Config Loading Order
->>>>>>> 1fcba69 (update wiki docs)
 
 `Config.__post_init__()` loads settings in this order:
 
@@ -18,30 +12,18 @@ The runtime configuration is managed by `src/yt_study/core/config.py`.
 2. environment variable overrides
 3. sync supported provider keys back into `os.environ`
 
-<<<<<<< HEAD
-The config file parser supports:
-
-- `KEY=value`
-- `# comments`
-- quoted values such as `"..."` or `'...'`
-
-=======
->>>>>>> 1fcba69 (update wiki docs)
 ## Config File Path
 
 ```text
 ~/.yt-study/config.env
 ```
 
-<<<<<<< HEAD
-=======
 The parser supports:
 
 - `KEY=value`
 - `# comments`
 - quoted values such as `"..."` or `'...'`
 
->>>>>>> 1fcba69 (update wiki docs)
 Check the active path:
 
 ```bash
@@ -50,16 +32,12 @@ yt-study config-path
 
 ## Supported Runtime Keys
 
-<<<<<<< HEAD
-These keys are currently recognized by the config loader and/or CLI:
-
-=======
->>>>>>> 1fcba69 (update wiki docs)
 | Key | Purpose | Default |
 | --- | --- | --- |
-| `DEFAULT_MODEL` | Default LiteLLM model string | `gemini/gemini-2.0-flash` |
+| `DEFAULT_MODEL` | Default LiteLLM model string | `gemini/gemini-2.5-flash` |
 | `OUTPUT_DIR` | Default output directory | `./output` |
 | `MAX_CONCURRENT_VIDEOS` | Max concurrent videos in the pipeline | `5` |
+| `YOUTUBE_REQUESTS_PER_MINUTE` | Global YouTube request cap | `10` |
 | `TEMPERATURE` | Default generation temperature | `0.7` |
 | `MAX_TOKENS` | Optional generation token cap | unset |
 | `GEMINI_API_KEY` | Gemini and Vertex models | unset |
@@ -68,34 +46,35 @@ These keys are currently recognized by the config loader and/or CLI:
 | `GROQ_API_KEY` | Groq models | unset |
 | `XAI_API_KEY` | xAI/Grok models | unset |
 | `MISTRAL_API_KEY` | Mistral models | unset |
+| `COHERE_API_KEY` | Cohere models | unset |
+| `DEEPSEEK_API_KEY` | DeepSeek models | unset |
 
 ## Example `config.env`
 
 ```dotenv
-DEFAULT_MODEL=gemini/gemini-2.0-flash
+DEFAULT_MODEL=gemini/gemini-2.5-flash
 OUTPUT_DIR=./output
 MAX_CONCURRENT_VIDEOS=5
+YOUTUBE_REQUESTS_PER_MINUTE=10
 TEMPERATURE=0.7
-MAX_TOKENS=2500
+# MAX_TOKENS=2500
 GEMINI_API_KEY=your_key_here
 ```
 
 ## Provider Mapping
 
-<<<<<<< HEAD
-`Config.get_api_key_name_for_model()` currently maps model families like this:
-=======
 `Config.get_api_key_name_for_model()` maps model families like this:
->>>>>>> 1fcba69 (update wiki docs)
 
 | Model family | Expected key |
 | --- | --- |
 | `gemini`, `vertex` | `GEMINI_API_KEY` |
-| `gpt`, `openai` | `OPENAI_API_KEY` |
+| `gpt`, `openai`, `o1`, `o3`, `o4` | `OPENAI_API_KEY` |
 | `claude`, `anthropic` | `ANTHROPIC_API_KEY` |
 | `groq` | `GROQ_API_KEY` |
 | `grok`, `xai` | `XAI_API_KEY` |
 | `mistral` | `MISTRAL_API_KEY` |
+| `cohere`, `command` | `COHERE_API_KEY` |
+| `deepseek` | `DEEPSEEK_API_KEY` |
 
 If the CLI can map the selected model to a provider key and the key is missing, `yt-study process` exits early with a clear error.
 
@@ -131,6 +110,14 @@ The interactive setup wizard writes:
 - `OUTPUT_DIR`
 - `MAX_CONCURRENT_VIDEOS`
 
+The setup model table is intentionally strict for non-technical users:
+
+- native provider models only
+- deprecated models hidden
+- non-text models hidden
+- curated stable fallback lists used when LiteLLM discovery is unavailable or incomplete
+- strips removed legacy YouTube auth keys from older config files on save
+
 Run it with:
 
 ```bash
@@ -152,4 +139,10 @@ DEFAULT_MODEL=openai/gpt-4o yt-study process "URL"
 
 - The repository root `.env` is not used by the runtime.
 - Supported provider keys are synced back into `os.environ` for LiteLLM.
+- Legacy YouTube OAuth and cookie-era config keys are ignored by current runtime.
+- `yt-study` supports public or unlisted YouTube access paths.
+- The pipeline stores local cache data in `~/.yt-study/.yt_study_cache.db`.
+- Use `--force` to bypass cache-based skips and reprocess videos.
+- The CLI prints a Cost Summary table for successful runs with prompt/completion/total
+  tokens, LiteLLM-estimated USD cost, and timings.
 - If you add provider support in code, update `ALLOWED_KEYS`, `get_api_key_name_for_model()`, and `_sync_env_vars()` together.
