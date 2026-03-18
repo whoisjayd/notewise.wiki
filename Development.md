@@ -53,28 +53,28 @@ make hooks-install
 
 ## Tooling Stack
 
-| Tool | Role |
-| --- | --- |
-| `uv` | dependency management and command runner |
-| `hatchling` | builds |
-| `pytest` | test execution |
-| `pytest-asyncio` | async test support |
-| `ruff` | formatting and linting |
-| `mypy` | type checking |
-| `bandit` | security scanning |
-| `deptry` | dependency hygiene |
-| `pre-commit` | local Git hook orchestration |
+| Tool             | Role                                     |
+| ---------------- | ---------------------------------------- |
+| `uv`             | dependency management and command runner |
+| `hatchling`      | builds                                   |
+| `pytest`         | test execution                           |
+| `pytest-asyncio` | async test support                       |
+| `ruff`           | formatting and linting                   |
+| `mypy`           | type checking                            |
+| `bandit`         | security scanning                        |
+| `deptry`         | dependency hygiene                       |
+| `pre-commit`     | local Git hook orchestration             |
 
 ## Common Commands
 
-| Command | Purpose |
-| --- | --- |
-| `make sync` | install locked dependencies |
-| `make quick` | fast validation |
-| `make ci` | CI-equivalent validation |
-| `make verify` | autofix + full quality pass |
-| `make test-cov` | coverage run |
-| `make help` | full target list |
+| Command         | Purpose                     |
+| --------------- | --------------------------- |
+| `make sync`     | install locked dependencies |
+| `make quick`    | fast validation             |
+| `make ci`       | CI-equivalent validation    |
+| `make verify`   | autofix + full quality pass |
+| `make test-cov` | coverage run                |
+| `make help`     | full target list            |
 
 ## Architectural Rules
 
@@ -84,7 +84,7 @@ Do not import Rich, console rendering, or dashboard code into `src/yt_study/core
 
 ### Keep blocking network I/O off the event loop
 
-`pytubefix` and `youtube-transcript-api` calls are blocking and must stay behind `asyncio.to_thread(...)`.
+Native extractor calls are blocking and must stay behind `asyncio.to_thread(...)`.
 
 ### Preserve event-driven boundaries
 
@@ -106,15 +106,15 @@ Do not document keys, paths, or options that do not exist in the code.
 
 ## Test Layout
 
-| Location | Focus |
-| --- | --- |
-| `tests/test_cli.py` | CLI command behavior |
-| `tests/test_config.py` | config parsing and env overrides |
-| `tests/test_setup_wizard.py` | wizard prompt/save flow |
-| `tests/test_ui.py` | dashboard rendering and state |
-| `tests/test_llm/` | generator and provider behavior |
-| `tests/test_pipeline/` | orchestration and event emission |
-| `tests/test_youtube/` | parser, transcript, metadata, playlist behavior |
+| Location                     | Focus                                           |
+| ---------------------------- | ----------------------------------------------- |
+| `tests/test_cli.py`          | CLI command behavior                            |
+| `tests/test_config.py`       | config parsing and env overrides                |
+| `tests/test_setup_wizard.py` | wizard prompt/save flow                         |
+| `tests/test_ui.py`           | dashboard rendering and state                   |
+| `tests/test_llm/`            | generator and provider behavior                 |
+| `tests/test_pipeline/`       | orchestration and event emission                |
+| `tests/test_youtube/`        | parser, transcript, metadata, playlist behavior |
 
 ## Documentation Workflow
 

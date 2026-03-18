@@ -7,32 +7,31 @@
 - `Typer` for the CLI
 - `Rich` for the live terminal dashboard
 - `LiteLLM` for model/provider abstraction
-- `youtube-transcript-api` for transcript retrieval
-- `pytubefix` for metadata, playlist expansion, and chapter discovery
+- native YouTube extractor for transcript retrieval, metadata, playlist expansion, and chapter discovery
 
 ## Start Here
 
-| Page | Best for | What you get |
-| --- | --- | --- |
-| [Installation](Installation) | New users | Install methods, first run, config path, Windows notes |
-| [Usage](Usage) | Everyday use | Commands, flags, examples, output behavior |
-| [Configuration](Configuration) | Power users | Real config keys, precedence, provider mapping |
-| [Troubleshooting](Troubleshooting) | Failed runs | Recovery steps for API, transcript, playlist, and terminal issues |
-| [FAQ](FAQ) | Quick answers | Short answers to common questions |
-| [Architecture](Architecture) | Contributors | Internal flow, module boundaries, event model |
-| [Development](Development) | Maintainers | Make targets, hooks, tests, docs workflow |
+| Page                               | Best for      | What you get                                                      |
+| ---------------------------------- | ------------- | ----------------------------------------------------------------- |
+| [Installation](Installation)       | New users     | Install methods, first run, config path, Windows notes            |
+| [Usage](Usage)                     | Everyday use  | Commands, flags, examples, output behavior                        |
+| [Configuration](Configuration)     | Power users   | Real config keys, precedence, provider mapping                    |
+| [Troubleshooting](Troubleshooting) | Failed runs   | Recovery steps for API, transcript, playlist, and terminal issues |
+| [FAQ](FAQ)                         | Quick answers | Short answers to common questions                                 |
+| [Architecture](Architecture)       | Contributors  | Internal flow, module boundaries, event model                     |
+| [Development](Development)         | Maintainers   | Make targets, hooks, tests, docs workflow                         |
 
 ## Project Snapshot
 
-| Area | Details |
-| --- | --- |
-| Inputs | Single video URL, playlist URL, batch file |
-| Outputs | One Markdown file per video, or per-chapter Markdown for long videos |
-| UI | Typer CLI + Rich live dashboard |
-| LLM Layer | LiteLLM |
-| YouTube Data | `youtube-transcript-api` + `pytubefix` |
-| Runtime Config | `~/.yt-study/config.env` |
-| Logging | `~/.yt-study/logs/yt-study-{timestamp}.log` |
+| Area           | Details                                                              |
+| -------------- | -------------------------------------------------------------------- |
+| Inputs         | Single video URL, playlist URL, batch file                           |
+| Outputs        | One Markdown file per video, or per-chapter Markdown for long videos |
+| UI             | Typer CLI + Rich live dashboard                                      |
+| LLM Layer      | LiteLLM                                                              |
+| YouTube Data   | Native YouTube extractor (`core/youtube/extractor`)                  |
+| Runtime Config | `~/.yt-study/config.env`                                             |
+| Logging        | `~/.yt-study/logs/yt-study-{timestamp}.log`                          |
 
 ## Common Paths
 

@@ -30,16 +30,16 @@ src/yt_study/
 
 ## Separation of Concerns
 
-| Area | Responsibility |
-| --- | --- |
-| `cli.py` | Typer app, logging, dashboard bridge, batch dispatch |
-| `setup_wizard.py` | Interactive config creation/update |
-| `core/config.py` | Runtime config loading and provider-key mapping |
-| `core/pipeline.py` | Async orchestration, events, output writing |
-| `core/llm/generator.py` | Chunking, chapter generation, combine flow |
-| `core/llm/providers.py` | LiteLLM async wrapper |
-| `core/youtube/*` | URL parsing, playlist extraction, metadata, transcripts |
-| `ui/dashboard.py` | Rich live rendering and dashboard state |
+| Area                    | Responsibility                                          |
+| ----------------------- | ------------------------------------------------------- |
+| `cli.py`                | Typer app, logging, dashboard bridge, batch dispatch    |
+| `setup_wizard.py`       | Interactive config creation/update                      |
+| `core/config.py`        | Runtime config loading and provider-key mapping         |
+| `core/pipeline.py`      | Async orchestration, events, output writing             |
+| `core/llm/generator.py` | Chunking, chapter generation, combine flow              |
+| `core/llm/providers.py` | LiteLLM async wrapper                                   |
+| `core/youtube/*`        | URL parsing, playlist extraction, metadata, transcripts |
+| `ui/dashboard.py`       | Rich live rendering and dashboard state                 |
 
 ## Boundary Rule
 
@@ -90,20 +90,20 @@ CLI
 
 `CorePipeline` communicates progress with `PipelineEvent`.
 
-| Event | Meaning |
-| --- | --- |
-| `PIPELINE_START` | Whole run begins |
-| `METADATA_START` | Video metadata fetch begins |
-| `METADATA_FETCHED` | Metadata fetch completed |
-| `TRANSCRIPT_FETCHING` | Transcript fetch begins |
-| `TRANSCRIPT_FETCHED` | Transcript fetch completed |
-| `GENERATION_START` | Standard generation path begins |
-| `CHUNK_GENERATING` | Chunk-by-chunk generation progress |
-| `CHAPTER_GENERATING` | Chapter-by-chapter generation progress |
-| `GENERATION_COMPLETE` | File content generation completed |
-| `VIDEO_SUCCESS` | A video completed successfully |
-| `VIDEO_FAILED` | A video failed |
-| `PIPELINE_COMPLETE` | Whole run finished |
+| Event                 | Meaning                                |
+| --------------------- | -------------------------------------- |
+| `PIPELINE_START`      | Whole run begins                       |
+| `METADATA_START`      | Video metadata fetch begins            |
+| `METADATA_FETCHED`    | Metadata fetch completed               |
+| `TRANSCRIPT_FETCHING` | Transcript fetch begins                |
+| `TRANSCRIPT_FETCHED`  | Transcript fetch completed             |
+| `GENERATION_START`    | Standard generation path begins        |
+| `CHUNK_GENERATING`    | Chunk-by-chunk generation progress     |
+| `CHAPTER_GENERATING`  | Chapter-by-chapter generation progress |
+| `GENERATION_COMPLETE` | File content generation completed      |
+| `VIDEO_SUCCESS`       | A video completed successfully         |
+| `VIDEO_FAILED`        | A video failed                         |
+| `PIPELINE_COMPLETE`   | Whole run finished                     |
 
 Pipeline-level events use an empty `video_id` sentinel.
 
@@ -123,7 +123,7 @@ Concurrency differs slightly by input type:
 - batch files flatten playlist entries into the same shared batch worker pool
 - a failed or private batch item does not stop the remaining batch jobs
 
-Blocking library calls from `pytubefix` and `youtube-transcript-api` are pushed through `asyncio.to_thread(...)`.
+Blocking native extractor calls are pushed through `asyncio.to_thread(...)`.
 
 ---
 
@@ -142,7 +142,7 @@ Supported input forms:
 
 ### Metadata
 
-`core/youtube/metadata.py` uses `pytubefix` to fetch:
+`core/youtube/metadata.py` uses the native extractor to fetch:
 
 - video title
 - video duration
